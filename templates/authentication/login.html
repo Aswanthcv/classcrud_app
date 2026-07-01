@@ -1,0 +1,14 @@
+{% extends 'index.html' %}
+
+{% load static %}
+{% block content %}
+
+<h1>This is Login page</h1>
+
+<form action="{% url 'login' %}" method="POST">
+    {% csrf_token %}
+     {{form.as_p}}
+     <button>loginn</button>
+</form>
+
+{% endblock %}

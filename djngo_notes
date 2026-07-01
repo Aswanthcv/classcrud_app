@@ -1,0 +1,251 @@
+Sheri 😄. Oru generic example edukkaam.
+
+Oru Mall Membership Example
+
+Characters:
+
+Rahul = User
+Browser = Rahulinte purse
+Django = Mall Security
+Database = Membership Records
+Session ID = Membership Card
+
+
+---
+
+1. Registration
+
+Rahul mall-il membership edukunnu.
+
+Form fill cheyyunnu:
+
+Username: rahul
+Password: 1234
+
+Django:
+
+"Okay, ninte account create cheythu."
+
+Database:
+
+auth_user
+
+ID    Username
+1     rahul
+
+Ippo account undu.
+
+Pakshe login aayittilla.
+
+
+---
+
+2. Login
+
+Rahul mall-il varunnu.
+
+Security:
+
+Username?
+
+Rahul:
+
+rahul
+
+Security:
+
+Password?
+
+Rahul:
+
+1234
+
+Code:
+
+user = authenticate(
+    request,
+    username='rahul',
+    password='1234'
+)
+
+
+---
+
+3. authenticate() Enthanu?
+
+Security database nokkunnu.
+
+Username undo?
+
+✔️ Undu
+
+Password correct ano?
+
+✔️ Correct
+
+Security:
+
+"Nee Rahul aanu ennu enikku manassilaayi."
+
+Return:
+
+<User: rahul>
+
+authenticate() identity verify cheyyunnu mathram.
+
+
+---
+
+4. login()
+
+Ippo security oru membership card kodukkunnu.
+
+CARD-987XYZ
+
+Code:
+
+login(request, user)
+
+
+---
+
+5. Session Create Aakunnu
+
+Django session table-il save cheyyum.
+
+django_session
+
+Session ID      User
+-------------------------
+CARD-987XYZ     rahul
+
+
+---
+
+6. Browser Cookie Store Cheyyunnu
+
+Browser cookie save cheyyum.
+
+sessionid=CARD-987XYZ
+
+Password save cheyyunnilla.
+
+Username save cheyyunnilla.
+
+Session ID mathram.
+
+
+---
+
+7. Home Page Open Cheyyumbo
+
+User:
+
+/home/
+
+Browser automatically:
+
+sessionid=CARD-987XYZ
+
+send cheyyum.
+
+
+---
+
+8. Django Side-il Enthanu Nadakkunnath?
+
+Django:
+
+CARD-987XYZ aarude card aanu?
+
+Session table nokkum.
+
+CARD-987XYZ -> rahul
+
+Appol:
+
+request.user
+
+becomes:
+
+<User: rahul>
+
+
+---
+
+request.user engane undaakunnu?
+
+Flow:
+
+Request vannu
+      │
+      ▼
+Cookie kitti
+      │
+      ▼
+Session ID kitti
+      │
+      ▼
+Session table nokki
+      │
+      ▼
+User kandupidichu
+      │
+      ▼
+request.user set cheythu
+
+
+---
+
+login_required
+
+@login_required
+def profile(request):
+    ...
+
+Django check cheyyum:
+
+Valid session undo?
+
+Yes
+
+Allow access
+
+No
+
+Redirect to /login/
+
+
+---
+
+Logout
+
+logout(request)
+
+Django:
+
+Session delete
+Cookie delete
+
+
+---
+
+Pinne user /profile/ open cheythaal:
+
+Valid session illa
+
+Athukond:
+
+Redirect -> /login/
+
+Oru sentence-il:
+
+authenticate() → "Nee aaranennu verify cheyyunnu."
+
+login() → "Ninakku session card tharunnu."
+
+sessionid → "Membership card number."
+
+request.user → "Aa card vechu Django kandupidicha current user."
+
+logout() → "Card cancel cheyyunnu."
